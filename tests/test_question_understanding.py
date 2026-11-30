@@ -64,3 +64,42 @@ def test_prompt_keeps_source_question_verbatim():
     prompt = build_analysis_prompt("Enunciado original.", question_id="q-1")
     assert "Enunciado original." in prompt
     assert '"question_id": "q-1"' in prompt
+
+
+def test_extract_json_with_preamble_and_nested_objects():
+    payload = valid_analysis()
+    raw = "Aqui está a análise:\n" + json.dumps(payload, ensure_ascii=False)
+    assert extract_json_object(raw) == payload
+
+
+def test_extract_json_with_trailing_text():
+    payload = valid_analysis()
+    raw = json.dumps(payload, ensure_ascii=False) + "\nEspero ter ajudado."
+    assert extract_json_object(raw) == payload
+
+
+def test_extract_json_with_preamble_before_fence():
+    payload = valid_analysis()
+    raw = "Segue:\n```json\n" + json.dumps(payload, ensure_ascii=False) + "\n```"
+    assert extract_json_object(raw) == payload
+
+
+def test_two_nested_analyses_are_still_rejected():
+    payload = valid_analysis()
+    raw = json.dumps(payload) + "\n" + json.dumps(payload)
+    with pytest.raises(AnalysisValidationError):
+        extract_json_object(raw)
+
+
+def test_shipped_examples_are_valid():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    files = [
+        root / "examples" / "question-analysis.example.json",
+        root / "integrations" / "hermes" / "skills" / "question-understanding"
+        / "references" / "output-example.json",
+    ]
+    for path in files:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        assert validate_analysis(data) == [], path

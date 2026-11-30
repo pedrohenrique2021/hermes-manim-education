@@ -41,14 +41,20 @@ def extract_json_object(raw: str) -> dict[str, Any]:
         # Be tolerant of a short preamble, but never silently choose among objects.
         decoder = json.JSONDecoder()
         candidates: list[Any] = []
-        for index, char in enumerate(text):
-            if char == "{":
-                try:
-                    candidate, _ = decoder.raw_decode(text[index:])
-                except json.JSONDecodeError:
-                    continue
-                if isinstance(candidate, dict):
-                    candidates.append(candidate)
+        index = 0
+        while index < len(text):
+            if text[index] != "{":
+                index += 1
+                continue
+            try:
+                candidate, consumed = decoder.raw_decode(text[index:])
+            except json.JSONDecodeError:
+                index += 1
+                continue
+            if isinstance(candidate, dict):
+                candidates.append(candidate)
+            # Skip the whole decoded object so nested objects are not counted as competitors.
+            index += consumed
         if len(candidates) != 1:
             raise AnalysisValidationError(
                 "Model output must contain exactly one valid JSON object and no competing objects."
