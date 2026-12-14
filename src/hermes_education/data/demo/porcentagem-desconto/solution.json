@@ -1,0 +1,86 @@
+{
+  "method": "Calcular o valor do desconto e subtrair do preço original",
+  "key_points": [
+    {
+      "id": "K1",
+      "idea": "20% de um valor é 20/100 desse valor",
+      "importance": "Traduz a porcentagem em conta",
+      "visual_representation": "Barra dividida em 100%",
+      "common_misconception": null,
+      "priority": "essential"
+    },
+    {
+      "id": "K2",
+      "idea": "O preço final é o preço original menos o desconto",
+      "importance": "Evita responder só o valor do desconto",
+      "visual_representation": "Barras: original, desconto e final",
+      "common_misconception": "Responder R$ 250,00 (só o desconto)",
+      "priority": "essential"
+    }
+  ],
+  "steps": [
+    {
+      "step_id": "S1",
+      "order": 1,
+      "goal": "Calcular o desconto",
+      "reasoning": "20% de R$ 1.250,00 é 20/100 × 1250.",
+      "expression_before": "20/100*1250",
+      "expression_after": "250",
+      "formula_or_law": null,
+      "substitution": null,
+      "units": [
+        "R$"
+      ],
+      "result": null,
+      "visual_value": "helpful",
+      "key_point_ids": [
+        "K1"
+      ]
+    },
+    {
+      "step_id": "S2",
+      "order": 2,
+      "goal": "Subtrair do preço original",
+      "reasoning": "Preço final = preço original − desconto.",
+      "expression_before": "1250-250",
+      "expression_after": "1000",
+      "formula_or_law": null,
+      "substitution": null,
+      "units": [
+        "R$"
+      ],
+      "result": null,
+      "visual_value": "essential",
+      "key_point_ids": [
+        "K2"
+      ],
+      "visual": {
+        "kind": "bar_chart",
+        "params": {
+          "labels": [
+            "Original",
+            "Desconto",
+            "Final"
+          ],
+          "values": [
+            1250,
+            250,
+            1000
+          ],
+          "highlight_index": 2,
+          "unit": "R$"
+        }
+      }
+    }
+  ],
+  "computed_answer": {
+    "value": "1.000,00",
+    "choice": "B",
+    "unit": "R$"
+  },
+  "check_expression": "1250*(1-20/100)",
+  "common_error": {
+    "description": "Responder só o valor do desconto (R$ 250,00) esquece de subtraí-lo do preço original.",
+    "wrong_choice": "A"
+  }
+}

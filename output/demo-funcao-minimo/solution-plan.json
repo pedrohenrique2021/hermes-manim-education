@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.1",
+  "question_id": "demo-funcao-minimo",
+  "method": "Vértice da parábola: x_v = −b/(2a) e valor mínimo f(x_v)",
+  "key_points": [
+    {
+      "id": "K1",
+      "idea": "Com a > 0 a parábola abre para cima e o mínimo está no vértice",
+      "importance": "Garante que existe um valor mínimo",
+      "visual_representation": "Gráfico da parábola",
+      "common_misconception": null,
+      "priority": "essential"
+    },
+    {
+      "id": "K2",
+      "idea": "A abscissa do vértice é x_v = −b/(2a)",
+      "importance": "Diz onde ocorre o mínimo",
+      "visual_representation": "Fórmula em destaque",
+      "common_misconception": null,
+      "priority": "essential"
+    },
+    {
+      "id": "K3",
+      "idea": "O valor mínimo é f(x_v), não x_v",
+      "importance": "Evita confundir onde ocorre o mínimo com o valor do mínimo",
+      "visual_representation": "Ponto do vértice no gráfico",
+      "common_misconception": "Responder x_v = 3 em vez de f(3) = −1",
+      "priority": "essential"
+    }
+  ],
+  "steps": [
+    {
+      "step_id": "S1",
+      "order": 1,
+      "goal": "Reconhecer a parábola",
+      "reasoning": "O coeficiente de x² é positivo (a = 1): a parábola abre para cima e tem um mínimo.",
+      "expression_before": null,
+      "expression_after": "x**2-6*x+8",
+      "formula_or_law": null,
+      "substitution": null,
+      "units": [],
+      "result": null,
+      "visual_value": "essential",
+      "key_point_ids": [
+        "K1"
+      ],
+      "visual": {
+        "kind": "function_graph",
+        "params": {
+          "expression": "x**2-6*x+8",
+          "x_range": [
+            -1,
+            7
+          ],
+          "y_range": [
+            -3,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "step_id": "S2",
+      "order": 2,
+      "goal": "Achar onde ocorre o mínimo",
+      "reasoning": "O vértice fica em x = −b/(2a), com a = 1 e b = −6.",
+      "expression_before": "-(-6)/(2*1)",
+      "expression_after": "3",
+      "formula_or_law": "x do vértice = −b / (2a)",
+      "substitution": null,
+      "units": [],
+      "result": null,
+      "visual_value": "helpful",
+      "key_point_ids": [
+        "K2"
+      ]
+    },
+    {
+      "step_id": "S3",
+      "order": 3,
+      "goal": "Calcular o valor mínimo",
+      "reasoning": "Substituindo x = 3 na função obtemos o menor valor de f.",
+      "expression_before": "3**2-6*3+8",
+      "expression_after": "-1",
+      "formula_or_law": null,
+      "substitution": null,
+      "units": [],
+      "result": null,
+      "visual_value": "essential",
+      "key_point_ids": [
+        "K3"
+      ],
+      "visual": {
+        "kind": "function_graph",
+        "params": {
+          "expression": "x**2-6*x+8",
+          "x_range": [
+            -1,
+            7
+          ],
+          "y_range": [
+            -3,
+            12
+          ],
+          "points": [
+            {
+              "x": 3,
+              "y": -1,
+              "label": "vértice (3, −1)"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "computed_answer": {
+    "value": "-1",
+    "choice": "A",
+    "unit": null
+  },
+  "check_expression": "3**2-6*3+8",
+  "common_error": {
+    "description": "x = 3 é onde o mínimo ocorre; o valor mínimo da função é f(3) = −1, não 3.",
+    "wrong_choice": null
+  },
+  "official_answer": "A",
+  "answer_match": true,
+  "matched_choice": "A",
+  "verification": {
+    "method": "safe_eval(check_expression) vs alternativas, resposta declarada e gabarito oficial",
+    "status": "passed",
+    "details": [
+      "check_expression = -1 (≈ -1)",
+      "A conta coincide com a alternativa A.",
+      "Gabarito oficial A: confere."
+    ]
+  },
+  "status": "verified"
+}

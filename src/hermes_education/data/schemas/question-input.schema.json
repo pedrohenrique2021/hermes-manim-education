@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/hermes-manim-education/question-input.schema.json",
+  "title": "QuestionInput",
+  "description": "Questão normalizada de forma determinística (sem LLM).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "question_id",
+    "statement",
+    "choices",
+    "official_answer",
+    "subject_hint",
+    "source"
+  ],
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "1.1"
+      ]
+    },
+    "question_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "choices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "text"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "pattern": "^[A-E]$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "official_answer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "subject_hint": {
+      "enum": [
+        "mathematics",
+        "physics",
+        null
+      ]
+    },
+    "source": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "institution": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exam": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "phase": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "question_number": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "year": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "raw_statement": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Texto original (por ex. LaTeX) antes da conversão para texto simples."
+    }
+  }
+}

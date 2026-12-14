@@ -1,0 +1,46 @@
+{
+  "subject": "mathematics",
+  "topic": "Grandezas e medidas",
+  "subtopic": "Conversão de unidades de área",
+  "question_type": "multiple_choice",
+  "objective": "Determinar, em metros quadrados, a área de um terreno de 5 hectares.",
+  "given_data": [
+    {
+      "name": "área do terreno",
+      "value": 5,
+      "unit": "ha",
+      "source_evidence": "terreno de 5 hectares"
+    },
+    {
+      "name": "hectare e hectômetro quadrado",
+      "value": "1 ha = 1 hm²",
+      "unit": null,
+      "source_evidence": "1 hectare corresponde a 1 hectômetro quadrado"
+    },
+    {
+      "name": "hectômetro e metro",
+      "value": "1 hm = 100 m",
+      "unit": null,
+      "source_evidence": "1 hm = 100 m"
+    }
+  ],
+  "unknowns": [
+    {
+      "name": "área em m²",
+      "description": "Área do parque em metros quadrados",
+      "unit": "m²"
+    }
+  ],
+  "constraints_and_assumptions": [],
+  "visual_inputs": [],
+  "key_concepts": [
+    "conversão de unidades de área",
+    "o fator de área é o quadrado do fator de comprimento"
+  ],
+  "irrelevant_or_contextual_information": [
+    "O terreno ser um parque ecológico é só contexto."
+  ],
+  "ambiguities": [],
+  "confidence": 0.96,
+  "status": "ready_for_solution"
+}

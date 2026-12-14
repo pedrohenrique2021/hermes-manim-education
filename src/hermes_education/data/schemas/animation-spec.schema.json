@@ -15,7 +15,10 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "1.0"
+      "enum": [
+        "1.0",
+        "1.1"
+      ]
     },
     "question_id": {
       "type": "string"
@@ -60,6 +63,13 @@
         },
         "visible": {
           "const": true
+        },
+        "summary": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Versão curta e fiel do enunciado para a faixa fixa do vídeo."
         }
       },
       "additionalProperties": false
@@ -155,6 +165,16 @@
                     "object",
                     "null"
                   ]
+                },
+                "role": {
+                  "enum": [
+                    "given",
+                    "change",
+                    "common_error",
+                    "answer",
+                    "neutral"
+                  ],
+                  "description": "Papel semântico; o renderer mapeia para cor + marcação."
                 }
               }
             }
@@ -203,6 +223,44 @@
                     "string",
                     "null"
                   ]
+                },
+                "from_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "to_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "destination": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "next_to": {
+                      "type": "string"
+                    },
+                    "direction": {
+                      "enum": [
+                        "UP",
+                        "DOWN",
+                        "LEFT",
+                        "RIGHT"
+                      ]
+                    }
+                  }
                 }
               }
             }
@@ -210,6 +268,12 @@
           "wait_seconds": {
             "type": "number",
             "minimum": 0
+          },
+          "solution_step_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       }

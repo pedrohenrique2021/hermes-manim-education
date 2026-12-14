@@ -10,6 +10,7 @@
     "subject",
     "topic",
     "question_type",
+    "statement",
     "objective",
     "given_data",
     "unknowns",
@@ -19,7 +20,10 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "1.0"
+      "enum": [
+        "1.0",
+        "1.1"
+      ]
     },
     "question_id": {
       "type": "string",
@@ -99,7 +103,9 @@
       ]
     },
     "statement": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "description": "Enunciado (apenas o texto-base, sem as alternativas)."
     },
     "objective": {
       "type": "string",
@@ -226,6 +232,35 @@
         "needs_review",
         "insufficient_information"
       ]
+    },
+    "choices": {
+      "type": "array",
+      "description": "Alternativas de uma questão objetiva; vazio para discursivas.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "text"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "pattern": "^[A-Ea-e]$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "official_answer": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Gabarito oficial (letra ou valor), quando conhecido. Nunca inferido pelo modelo."
     }
   }
 }

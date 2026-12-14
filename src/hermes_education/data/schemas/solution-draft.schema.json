@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/hermes-manim-education/solution-draft.schema.json",
+  "title": "SolutionDraft",
+  "description": "Saída do LLM na etapa de resolução (ainda não verificada).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "question_id",
+    "method",
+    "key_points",
+    "steps",
+    "computed_answer",
+    "check_expression"
+  ],
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "1.1"
+      ]
+    },
+    "question_id": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "key_points": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "idea",
+          "importance",
+          "priority"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^K[0-9]+$"
+          },
+          "idea": {
+            "type": "string"
+          },
+          "importance": {
+            "type": "string"
+          },
+          "visual_representation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "common_misconception": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "priority": {
+            "enum": [
+              "essential",
+              "helpful",
+              "optional"
+            ]
+          }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "step_id",
+          "order",
+          "goal",
+          "reasoning",
+          "visual_value"
+        ],
+        "properties": {
+          "step_id": {
+            "type": "string",
+            "pattern": "^S[0-9]+$"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "goal": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 90
+          },
+          "reasoning": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 220
+          },
+          "expression_before": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expression_after": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "formula_or_law": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "substitution": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "units": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "result": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "visual_value": {
+            "enum": [
+              "essential",
+              "helpful",
+              "none"
+            ]
+          },
+          "key_point_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "visual": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "function_graph",
+                  "unit_square_grid",
+                  "number_line",
+                  "bar_chart",
+                  "inclined_plane"
+                ]
+              },
+              "params": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "computed_answer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value"
+      ],
+      "properties": {
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "choice": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "check_expression": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "Expressão (sintaxe SymPy) cujo valor é a resposta final."
+    },
+    "common_error": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "description"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "maxLength": 220
+        },
+        "wrong_choice": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

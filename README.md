@@ -1,58 +1,113 @@
 # hermes-manim-education
 
-Resolução visual de questões de vestibular com Hermes Agent e Manim.
+Resolve questões de vestibular (Matemática e Física) e gera um **vídeo explicativo** com [Manim](https://www.manim.community/).
+Um LLM local (Ollama) entende e resolve a questão, mas **quem confere a conta e desenha o vídeo é o código**:
+o modelo nunca escreve código Manim e nenhuma resposta vira vídeo sem verificação.
 
-## Visão da v1
+![Exemplo de vídeo gerado](docs/img/demo.gif)
 
-A v1 recebe uma questão de vestibular de **Matemática ou Física**, interpreta o enunciado, identifica os pontos-chave, resolve e planeja uma explicação visual que será renderizada pelo Manim.
+> Quadros de um vídeo gerado pelo projeto: [`docs/img/storyboard.png`](docs/img/storyboard.png).
 
-- **Vestibulares:** escopo amplo (`all`), sem restringir a uma banca específica.
-- **Disciplinas:** Matemática e Física.
-- **Estilo visual:** misto — desenvolvimento matemático passo a passo combinado com gráficos, diagramas e representações conceituais.
-- **Áudio:** não haverá narração na v1.
-- **Unidade de renderização:** uma cena Manim por questão, com várias etapas dentro da cena.
+## Teste em 1 minuto (sem modelo de linguagem)
 
-## Princípio arquitetural
+As 5 demonstrações incluídas usam respostas gravadas, então rodam em qualquer máquina:
 
-O modelo não deve converter diretamente o enunciado em código Python/Manim. O fluxo usa artefatos intermediários estruturados:
+```bash
+# com Docker (não instala nada além do Docker)
+docker compose run --rm hme demo --only funcao-minimo      # vídeo em ./output/
 
-```text
-Questão
-  -> Análise da questão
-  -> Plano de solução
-  -> Plano pedagógico / pontos-chave
-  -> Especificação de animação (JSON)
-  -> Renderer Manim
-  -> Validação técnica, matemática e pedagógica
+# ou com Python 3.10+
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+hme doctor                       # confere Manim, ffmpeg e LaTeX
+hme demo --only funcao-minimo    # ~15 s para renderizar
 ```
 
-A especificação intermediária separa o raciocínio do modelo da implementação gráfica. Assim, o renderer pode evoluir sem exigir que o modelo reaprenda toda a estrutura de saída.
+> Python local: o Manim precisa de `ffmpeg`, Cairo e Pango (`sudo apt install ffmpeg libcairo2-dev libpango1.0-dev pkg-config`).
+> LaTeX é opcional (`texlive-latex-extra dvisvgm`): sem ele as fórmulas saem como texto Unicode.
 
-## Documentação
+## Resolver uma questão nova
 
-- [`docs/conceitos.md`](docs/conceitos.md): princípios pedagógicos e decisões de escopo existentes, consolidados para a v1.
-- [`docs/arquitetura.md`](docs/arquitetura.md): componentes, responsabilidades e fluxo.
-- [`docs/question-analysis.md`](docs/question-analysis.md): contrato de interpretação do enunciado.
-- [`docs/solution-planning.md`](docs/solution-planning.md): resolução e validação.
-- [`docs/pontos-chave.md`](docs/pontos-chave.md): seleção e organização dos pontos didáticos.
-- [`docs/animation-specification.md`](docs/animation-specification.md): contrato entre o agente e o renderer Manim.
-- [`docs/dataset.md`](docs/dataset.md): estratégia de coleta, curadoria e preparação de dados.
-- [`docs/evaluation.md`](docs/evaluation.md): critérios de avaliação e aceite.
-- [`schemas/`](schemas/): schemas JSON para os artefatos intermediários.
-- [`examples/`](examples/): exemplo ilustrativo de ponta a ponta.
+1. Instale o [Ollama](https://ollama.com) e baixe um modelo: `ollama pull qwen3:8b`.
+2. Escreva a questão (com alternativas) em um arquivo e rode:
 
-## Implementação atual
+```bash
+hme solve -f questoes/exemplo.txt --answer C
+# com Docker: docker compose run --rm hme solve -f /data/questoes/exemplo.txt --answer C
+```
 
-A primeira etapa funcional, **Question Understanding**, está implementada em `src/hermes_education/question_understanding/` e integrada ao Hermes Agent por uma skill em `integrations/hermes/skills/question-understanding/`. O modelo ativo da sessão (Hermes 3, conforme configuração local) gera o artefato; o módulo Python faz parsing e validação determinística contra o schema.
+O vídeo e os artefatos ficam em `output/<id-da-questão>/`. `--answer` (gabarito) é opcional, mas é o que permite o
+selo **"conferido com o gabarito oficial"**. Outros modelos/servidores: `HME_MODEL`, `HME_BASE_URL`, `HME_PROVIDER=openai`
+(qualquer API compatível com OpenAI) — veja `hme solve --help`.
 
-Consulte [`docs/question-understanding-implementation.md`](docs/question-understanding-implementation.md) para instalação e uso.
+## Como funciona
 
-Esta etapa ainda não resolve a questão, não verifica gabaritos e não gera animações Manim.
+```text
+enunciado ─► intake ─► análise (LLM) ─► solução (LLM) ─► verificação ─► composição ─► Manim ─► vídeo
+             código      JSON+schema     JSON+schema     SymPy          código        allowlist
+```
 
-## Próximos marcos
+| Etapa | Quem faz | Garantia |
+|---|---|---|
+| Intake | código | separa enunciado e alternativas A–E, normaliza o gabarito |
+| Análise | LLM | JSON validado por schema; evidências são conferidas contra o enunciado (aviso se não aparecem) |
+| Solução | LLM | passos + `check_expression` (uma conta que o código reavalia) |
+| Verificação | **código (SymPy, sem `eval`)** | a conta tem que bater com a alternativa e com o gabarito; passos equivalentes |
+| Composição | código | monta a `AnimationSpec` (um passo por vez, enunciado sempre visível) |
+| Render | código | 13 tipos de elemento e 12 ações permitidos; auditoria de layout (fora da tela, sobreposição) |
 
-1. Executar Question Understanding com 5–10 questões reais de Matemática e Física no Hermes 3 local e revisar os resultados.
-2. Implementar Solution Planning com verificação independente.
-3. Consolidar os pontos-chave didáticos após a resolução.
-4. Implementar o renderer para um conjunto pequeno de componentes Manim.
-5. Criar benchmark curado e só então avaliar necessidade de fine-tuning.
+Cada etapa com LLM roda em um laço **gerar → validar → corrigir**: se a saída for inválida (JSON quebrado, schema, conta errada),
+os erros voltam ao modelo para nova tentativa (padrão: 3).
+
+Status da resposta: `verified` (bate com o gabarito) · `consistent` (conta coerente, sem gabarito) · `needs_review` · `failed`.
+Se não for `verified`/`consistent`, o comando **bloqueia** (código de saída 1) e explica o motivo; `--allow-unverified` força o vídeo, com aviso na tela.
+
+## Comandos
+
+| Comando | Para quê |
+|---|---|
+| `hme solve` | resolve uma questão e gera o vídeo (`--json` para agentes/scripts, `--no-render` só resolve) |
+| `hme demo` / `hme list-demos` | demonstrações sem LLM |
+| `hme render spec.json` | renderiza uma `AnimationSpec` pronta |
+| `hme validate {input,analysis,draft,plan,spec} arq.json` | valida artefatos contra os schemas |
+| `hme doctor` | diagnostica o ambiente |
+
+Códigos de saída: `0` ok · `1` bloqueado (não verificado) · `2` uso/validação · `3` falha de render · `4` LLM indisponível.
+
+## Usando com o Hermes Agent
+
+O [`AGENTS.md`](AGENTS.md) da raiz ensina o Hermes a chamar `hme solve --json` e relatar o resultado real; há também a skill
+`vestibular-video`:
+
+```bash
+scripts/install_hermes_skill.sh        # copia as skills para ~/.hermes/skills
+```
+
+Abra o Hermes **na raiz do repositório** (com o `.venv` ativo) e envie a questão. Modelos pequenos (8B) às vezes
+descrevem em vez de executar; confira sempre se a saída mostra o comando rodando.
+
+## Desenvolvimento
+
+```bash
+make install && make test      # 130+ testes; os de render rodam o Manim de verdade (~30 s)
+make test-fast                 # sem render
+```
+
+- `src/hermes_education/` — `safe_math` (avaliação segura), `intake`, `llm/` (Ollama, OpenAI-compatível, replay),
+  `pipeline/` (stages, verify, compose, runner), `renderer/` (spec, scene, layout, checks), `cli`.
+- `src/hermes_education/data/schemas/` — contratos JSON (Draft 2020-12).
+- `docs/` — conceitos pedagógicos, arquitetura e contratos de cada etapa.
+- CI: [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+
+## Limitações conhecidas
+
+- **Qualidade real dos modelos locais não medida**: os testes usam um servidor de LLM simulado e respostas gravadas. Modelos de 8B
+  podem errar a resolução; nesse caso a verificação bloqueia em vez de gerar um vídeo errado.
+- A conferência automática cobre respostas de **um valor** numérico/simbólico; respostas com vários valores vão para `needs_review`.
+- Figuras no enunciado ainda não são lidas (`visual_inputs` fica vazio). Gráficos/diagramas gerados: função, malha de área, reta numérica, barras, plano inclinado.
+- Sem narração em áudio (v1).
+- O vídeo padrão é 480p/15 fps (`--quality m|h` para mais).
+
+## Licença
+
+MIT. As questões de demonstração são originais deste projeto.

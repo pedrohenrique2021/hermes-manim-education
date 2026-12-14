@@ -1,0 +1,449 @@
+{
+  "schema_version": "1.1",
+  "question_id": "demo-funcao-minimo",
+  "scene": {
+    "id": "demo-funcao-minimo",
+    "aspect_ratio": "16:9",
+    "background": null
+  },
+  "style": "mixed",
+  "audio": false,
+  "persistent_context": {
+    "text": "Qual é o valor mínimo da função f(x) = x² − 6x + 8?\nA) −1\nB) 0\nC) 1\nD) 2\nE) 8",
+    "summary": "Qual é o valor mínimo da função f(x) = x² − 6x + 8?",
+    "visible": true
+  },
+  "steps": [
+    {
+      "step_id": "A0",
+      "title": "O que a questão dá e pede",
+      "key_point_ids": [],
+      "solution_step_ids": [],
+      "elements": [
+        {
+          "id": "a0-dado0",
+          "type": "text",
+          "content": "função: f(x) = x² − 6x + 8",
+          "latex": null,
+          "label": null,
+          "coordinates": null,
+          "data": null,
+          "role": "given"
+        },
+        {
+          "id": "a0-pergunta",
+          "type": "text",
+          "content": "Pergunta: Determinar o menor valor assumido por f(x) = x² − 6x\n+ 8.",
+          "latex": null,
+          "label": null,
+          "coordinates": null,
+          "data": null,
+          "role": "neutral"
+        }
+      ],
+      "actions": [
+        {
+          "action": "write",
+          "target_ids": [
+            "a0-dado0"
+          ],
+          "duration_seconds": 1.0,
+          "explanation": "Dados do enunciado (em azul)."
+        },
+        {
+          "action": "write",
+          "target_ids": [
+            "a0-pergunta"
+          ],
+          "duration_seconds": 1.2,
+          "explanation": "O que a questão pede."
+        }
+      ],
+      "wait_seconds": 1.5
+    },
+    {
+      "step_id": "A1",
+      "title": "Reconhecer a parábola",
+      "key_point_ids": [
+        "K1"
+      ],
+      "solution_step_ids": [
+        "S1"
+      ],
+      "elements": [
+        {
+          "id": "a1-expr",
+          "type": "math",
+          "content": null,
+          "latex": "x^{2} - 6 x + 8",
+          "label": null,
+          "coordinates": null,
+          "data": null,
+          "role": "change"
+        },
+        {
+          "id": "a1-v-axes",
+          "type": "axes",
+          "content": null,
+          "latex": null,
+          "label": null,
+          "coordinates": null,
+          "data": {
+            "x_range": [
+              -1.0,
+              7.0,
+              2
+            ],
+            "y_range": [
+              -3.0,
+              12.0,
+              2.5
+            ],
+            "x_label": "x",
+            "y_label": "y"
+          },
+          "role": "neutral"
+        },
+        {
+          "id": "a1-v-graph",
+          "type": "function_graph",
+          "content": "x**2-6*x+8",
+          "latex": null,
+          "label": null,
+          "coordinates": null,
+          "data": {
+            "x_range": [
+              -1.0,
+              7.0
+            ]
+          },
+          "role": "given"
+        }
+      ],
+      "actions": [
+        {
+          "action": "write",
+          "target_ids": [
+            "a1-expr"
+          ],
+          "duration_seconds": 1.4,
+          "explanation": "O coeficiente de x² é positivo (a = 1): a parábola abre para cima e tem um mínimo."
+        },
+        {
+          "action": "create",
+          "target_ids": [
+            "a1-v-axes"
+          ],
+          "duration_seconds": 1.5,
+          "explanation": "Plano cartesiano para enxergar a função."
+        },
+        {
+          "action": "plot",
+          "target_ids": [
+            "a1-v-graph"
+          ],
+          "duration_seconds": 2.0,
+          "explanation": "Gráfico da função."
+        }
+      ],
+      "wait_seconds": 1.5
+    },
+    {
+      "step_id": "A2",
+      "title": "Achar onde ocorre o mínimo",
+      "key_point_ids": [
+        "K2"
+      ],
+      "solution_step_ids": [
+        "S2"
+      ],
+      "elements": [
+        {
+          "id": "a2-lei",
+          "type": "text",
+          "content": "Usando: x do vértice = −b / (2a)",
+          "latex": null,
+          "label": null,
+          "coordinates": null,
+          "data": null,
+          "role": "neutral"
+        },
+        {
+          "id": "a2-antes",
+          "type": "math",
+          "content": null,
+          "latex": "\\frac{-\\left(-6\\right)}{2 \\cdot 1}",
+          "label": null,
+          "coordinates": null,
+          "data": null,
+          "role": "given"
+        },
+        {
+          "id": "a2-depois",
+          "type": "math",
+          "content": null,
+          "latex": "\\frac{-\\left(-6\\right)}{2 \\cdot 1} = 3",
+          "label": null,
+          "coordinates": null,
+          "data": null,
+          "role": "change"
+        }
+      ],
+      "actions": [
+        {
+          "action": "write",
+          "target_ids": [
+            "a2-lei"
+          ],
+          "duration_seconds": 1.2,
+          "explanation": "O vértice fica em x = −b/(2a), com a = 1 e b = −6."
+        },
+        {
+          "action": "write",
+          "target_ids": [
+            "a2-antes"
+          ],
+          "duration_seconds": 1.2,
+          "explanation": null
+        },
+        {
+          "action": "transform",
+          "target_ids": [],
+          "duration_seconds": 1.6,
+          "explanation": null,
+          "from_ids": [
+            "a2-antes"
+          ],
+          "to_ids": [
+            "a2-depois"
+          ]
+        }
+      ],
+      "wait_seconds": 1.5
+    },
+    {
+      "step_id": "A3",
+      "title": "Calcular o valor mínimo",
+      "key_point_ids": [
+        "K3"
+      ],
+      "solution_step_ids": [
+        "S3"
+      ],
+      "elements": [
+        {
+          "id": "a3-antes",
+          "type": "math",
+          "content": null,
+          "latex": "3^{2} - 6 \\cdot 3 + 8",
+          "label": null,
+          "coordinates": null,
+          "data": null,
+          "role": "given"
+        },
+        {
+          "id": "a3-depois",
+          "type": "math",
+          "content": null,
+          "latex": "3^{2} - 6 \\cdot 3 + 8 = -1",
+          "label": null,
+          "coordinates": null,
+          "data": null,
+          "role": "change"
+        },
+        {
+          "id": "a3-v-axes",
+          "type": "axes",
+          "content": null,
+          "latex": null,
+          "label": null,
+          "coordinates": null,
+          "data": {
+            "x_range": [
+              -1.0,
+              7.0,
+              2
+            ],
+            "y_range": [
+              -3.0,
+              12.0,
+              2.5
+            ],
+            "x_label": "x",
+            "y_label": "y"
+          },
+          "role": "neutral"
+        },
+        {
+          "id": "a3-v-graph",
+          "type": "function_graph",
+          "content": "x**2-6*x+8",
+          "latex": null,
+          "label": null,
+          "coordinates": null,
+          "data": {
+            "x_range": [
+              -1.0,
+              7.0
+            ]
+          },
+          "role": "given"
+        },
+        {
+          "id": "a3-v-pt0",
+          "type": "point",
+          "content": null,
+          "latex": null,
+          "label": "vértice (3, −1)",
+          "coordinates": [
+            3.0,
+            -1.0
+          ],
+          "data": null,
+          "role": "answer"
+        }
+      ],
+      "actions": [
+        {
+          "action": "write",
+          "target_ids": [
+            "a3-antes"
+          ],
+          "duration_seconds": 1.2,
+          "explanation": "Substituindo x = 3 na função obtemos o menor valor de f."
+        },
+        {
+          "action": "transform",
+          "target_ids": [],
+          "duration_seconds": 1.6,
+          "explanation": null,
+          "from_ids": [
+            "a3-antes"
+          ],
+          "to_ids": [
+            "a3-depois"
+          ]
+        },
+        {
+          "action": "create",
+          "target_ids": [
+            "a3-v-axes"
+          ],
+          "duration_seconds": 1.5,
+          "explanation": "Plano cartesiano para enxergar a função."
+        },
+        {
+          "action": "plot",
+          "target_ids": [
+            "a3-v-graph"
+          ],
+          "duration_seconds": 2.0,
+          "explanation": "Gráfico da função."
+        },
+        {
+          "action": "mark",
+          "target_ids": [
+            "a3-v-pt0"
+          ],
+          "duration_seconds": 1.0,
+          "explanation": "vértice (3, −1)"
+        }
+      ],
+      "wait_seconds": 1.5
+    },
+    {
+      "step_id": "A4",
+      "title": "Resposta",
+      "key_point_ids": [],
+      "solution_step_ids": [],
+      "elements": [
+        {
+          "id": "a4-resposta",
+          "type": "text",
+          "content": "Resposta: −1",
+          "latex": null,
+          "label": null,
+          "coordinates": null,
+          "data": null,
+          "role": "answer"
+        },
+        {
+          "id": "a4-alt",
+          "type": "text",
+          "content": "Alternativa A: −1",
+          "latex": null,
+          "label": null,
+          "coordinates": null,
+          "data": null,
+          "role": "answer"
+        },
+        {
+          "id": "a4-nota",
+          "type": "text",
+          "content": "Conferido com o gabarito oficial.",
+          "latex": null,
+          "label": null,
+          "coordinates": null,
+          "data": null,
+          "role": "neutral"
+        }
+      ],
+      "actions": [
+        {
+          "action": "write",
+          "target_ids": [
+            "a4-resposta"
+          ],
+          "duration_seconds": 1.5,
+          "explanation": "Resultado final."
+        },
+        {
+          "action": "write",
+          "target_ids": [
+            "a4-alt"
+          ],
+          "duration_seconds": 1.0,
+          "explanation": null
+        },
+        {
+          "action": "fade_in",
+          "target_ids": [
+            "a4-nota"
+          ],
+          "duration_seconds": 0.8,
+          "explanation": null
+        }
+      ],
+      "wait_seconds": 2.0
+    },
+    {
+      "step_id": "A5",
+      "title": "Cuidado com o erro comum",
+      "key_point_ids": [],
+      "solution_step_ids": [],
+      "elements": [
+        {
+          "id": "a5-erro",
+          "type": "text",
+          "content": "Erro comum: x = 3 é onde o mínimo ocorre; o valor mínimo da\nfunção é f(3) = −1, não 3.",
+          "latex": null,
+          "label": null,
+          "coordinates": null,
+          "data": null,
+          "role": "common_error"
+        }
+      ],
+      "actions": [
+        {
+          "action": "write",
+          "target_ids": [
+            "a5-erro"
+          ],
+          "duration_seconds": 1.6,
+          "explanation": "Um engano frequente nesta questão."
+        }
+      ],
+      "wait_seconds": 1.5
+    }
+  ]
+}

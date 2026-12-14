@@ -1,0 +1,46 @@
+{
+  "subject": "physics",
+  "topic": "Cinemática",
+  "subtopic": "Movimento uniformemente variado",
+  "question_type": "multiple_choice",
+  "objective": "Calcular o deslocamento do carrinho durante 4 s.",
+  "given_data": [
+    {
+      "name": "velocidade inicial",
+      "value": 0,
+      "unit": "m/s",
+      "source_evidence": "parte do repouso"
+    },
+    {
+      "name": "aceleração",
+      "value": 3,
+      "unit": "m/s²",
+      "source_evidence": "acelera uniformemente a 3 m/s²"
+    },
+    {
+      "name": "tempo",
+      "value": 4,
+      "unit": "s",
+      "source_evidence": "em 4 s"
+    }
+  ],
+  "unknowns": [
+    {
+      "name": "distância",
+      "description": "Deslocamento em 4 s",
+      "unit": "m"
+    }
+  ],
+  "constraints_and_assumptions": [
+    "Movimento retilíneo com aceleração constante."
+  ],
+  "visual_inputs": [],
+  "key_concepts": [
+    "MRUV",
+    "função horária da posição"
+  ],
+  "irrelevant_or_contextual_information": [],
+  "ambiguities": [],
+  "confidence": 0.95,
+  "status": "ready_for_solution"
+}

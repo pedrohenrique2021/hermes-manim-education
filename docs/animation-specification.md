@@ -82,4 +82,4 @@ Nem toda questão exige todas as seções. O plano pode combinar ou omitir seç�
 
 ## Relação com o schema
 
-O contrato inicial está em `schemas/animation-spec.schema.json`. Ele é deliberadamente restrito: ampliar os recursos do renderer deve ser acompanhado por atualização versionada do schema e testes.
+O contrato inicial está em `src/hermes_education/data/schemas/animation-spec.schema.json`. Ele é deliberadamente restrito: ampliar os recursos do renderer deve ser acompanhado por atualização versionada do schema e testes.

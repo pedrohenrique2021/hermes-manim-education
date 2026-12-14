@@ -1,0 +1,20 @@
+# Uso (a partir da raiz do projeto):
+#   docker compose run --rm hme demo --only funcao-minimo
+#   docker compose run --rm hme solve "Qual é o valor de 2+2? A) 3 B) 4 C) 5" --answer B
+# Os vídeos aparecem em ./output. O Ollama roda no seu computador (porta 11434).
+services:
+  hme:
+    build: .
+    image: hermes-manim-education
+    environment:
+      HME_PROVIDER: ${HME_PROVIDER:-ollama}
+      HME_MODEL: ${HME_MODEL:-qwen3:8b}
+      HME_BASE_URL: ${HME_BASE_URL:-http://host.docker.internal:11434}
+      HME_API_KEY: ${HME_API_KEY:-}
+      HME_NUM_CTX: ${HME_NUM_CTX:-16384}
+      HME_OUT: /data/output
+    volumes:
+      - ./output:/data/output
+      - ./questoes:/data/questoes:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

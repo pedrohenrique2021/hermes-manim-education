@@ -1,0 +1,102 @@
+{
+  "method": "Converter hectares em hm² e depois em m², elevando o fator de comprimento ao quadrado",
+  "key_points": [
+    {
+      "id": "K1",
+      "idea": "1 ha = 1 hm², então 5 ha = 5 hm²",
+      "importance": "Reduz o problema a converter hm² em m²",
+      "visual_representation": "Texto destacado",
+      "common_misconception": null,
+      "priority": "essential"
+    },
+    {
+      "id": "K2",
+      "idea": "Para área, o fator de conversão é o quadrado do fator de comprimento: 1 hm² = (100 m)² = 10 000 m²",
+      "importance": "É a ideia central da questão",
+      "visual_representation": "Quadrado de 100 m de lado dividido em 100 × 100 quadradinhos de 1 m²",
+      "common_misconception": "Usar 100 em vez de 100²",
+      "priority": "essential"
+    },
+    {
+      "id": "K3",
+      "idea": "Multiplicar pela quantidade de hectômetros quadrados",
+      "importance": "Fecha o cálculo",
+      "visual_representation": null,
+      "common_misconception": null,
+      "priority": "helpful"
+    }
+  ],
+  "steps": [
+    {
+      "step_id": "S1",
+      "order": 1,
+      "goal": "Traduzir o hectare",
+      "reasoning": "Como 1 ha = 1 hm², o terreno de 5 ha mede 5 hm².",
+      "expression_before": null,
+      "expression_after": null,
+      "formula_or_law": "1 ha = 1 hm²",
+      "substitution": null,
+      "units": [],
+      "result": "5 ha = 5 hm²",
+      "visual_value": "helpful",
+      "key_point_ids": [
+        "K1"
+      ]
+    },
+    {
+      "step_id": "S2",
+      "order": 2,
+      "goal": "Quantos m² cabem em 1 hm²?",
+      "reasoning": "Um quadrado de 100 m de lado tem 100 × 100 m², e não apenas 100 m²: a área usa o quadrado do fator.",
+      "expression_before": "100*100",
+      "expression_after": "10000",
+      "formula_or_law": null,
+      "substitution": null,
+      "units": [
+        "m²"
+      ],
+      "result": null,
+      "visual_value": "essential",
+      "key_point_ids": [
+        "K2"
+      ],
+      "visual": {
+        "kind": "unit_square_grid",
+        "params": {
+          "n": 10,
+          "outer_label": "100 m",
+          "cell_label": "cada quadradinho = 100 m²",
+          "total_label": "1 hm² = 10 000 m²"
+        }
+      }
+    },
+    {
+      "step_id": "S3",
+      "order": 3,
+      "goal": "Multiplicar pelos 5 hm²",
+      "reasoning": "Cada hm² vale 10 000 m²; basta multiplicar por 5.",
+      "expression_before": "5*10000",
+      "expression_after": "50000",
+      "formula_or_law": null,
+      "substitution": null,
+      "units": [
+        "m²"
+      ],
+      "result": null,
+      "visual_value": "helpful",
+      "key_point_ids": [
+        "K3"
+      ]
+    }
+  ],
+  "computed_answer": {
+    "value": "50 000",
+    "choice": "C",
+    "unit": "m²"
+  },
+  "check_expression": "5*100**2",
+  "common_error": {
+    "description": "Usar o fator do comprimento (100) em vez do fator de área (100²) leva a 5 × 100 = 500.",
+    "wrong_choice": "A"
+  }
+}

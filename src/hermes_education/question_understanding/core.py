@@ -6,8 +6,9 @@ from typing import Any
 
 from jsonschema import Draft202012Validator
 
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_SCHEMA_PATH = PROJECT_ROOT / "schemas" / "question-analysis.schema.json"
+from ..schemas import schema_path as _packaged_schema_path
+
+DEFAULT_SCHEMA_PATH = _packaged_schema_path("question-analysis")
 
 
 class AnalysisValidationError(ValueError):
@@ -98,6 +99,6 @@ def build_analysis_prompt(
         "Analyze the following vestibular question according to the Question Understanding "
         "contract. Return exactly one JSON object, with no Markdown fence or commentary.\n\n"
         "INPUT:\n" + json.dumps(context, ensure_ascii=False, indent=2) + "\n\n"
-        "The JSON Schema is schemas/question-analysis.schema.json. Do not solve the question; "
+        "The JSON Schema is src/hermes_education/data/schemas/question-analysis.schema.json. Do not solve the question; "
         "identify what is given, what is asked, constraints, concepts, ambiguity and readiness."
     )

@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.1",
+  "question_id": "demo-funcao-minimo",
+  "statement": "Qual é o valor mínimo da função f(x) = x² − 6x + 8?",
+  "raw_statement": "Qual é o valor mínimo da função f(x) = x² − 6x + 8? A) −1 B) 0 C) 1 D) 2 E) 8",
+  "choices": [
+    {
+      "label": "A",
+      "text": "−1"
+    },
+    {
+      "label": "B",
+      "text": "0"
+    },
+    {
+      "label": "C",
+      "text": "1"
+    },
+    {
+      "label": "D",
+      "text": "2"
+    },
+    {
+      "label": "E",
+      "text": "8"
+    }
+  ],
+  "official_answer": "A",
+  "subject_hint": "mathematics",
+  "source": {
+    "institution": null,
+    "exam": "Questão original (demonstração)",
+    "year": null,
+    "phase": null,
+    "question_number": null,
+    "url": null,
+    "license": "MIT (conteúdo original deste projeto)"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "subject": "mathematics",
+  "topic": "Aritmética",
+  "subtopic": "Porcentagem e desconto",
+  "question_type": "multiple_choice",
+  "objective": "Calcular o preço de uma televisão depois de um desconto de 20%.",
+  "given_data": [
+    {
+      "name": "preço original",
+      "value": 1250,
+      "unit": "R$",
+      "source_evidence": "custa R$ 1.250,00"
+    },
+    {
+      "name": "desconto",
+      "value": 20,
+      "unit": "%",
+      "source_evidence": "desconto de 20%"
+    }
+  ],
+  "unknowns": [
+    {
+      "name": "preço final",
+      "description": "Preço depois do desconto",
+      "unit": "R$"
+    }
+  ],
+  "constraints_and_assumptions": [],
+  "visual_inputs": [],
+  "key_concepts": [
+    "porcentagem",
+    "desconto"
+  ],
+  "irrelevant_or_contextual_information": [],
+  "ambiguities": [],
+  "confidence": 0.98,
+  "status": "ready_for_solution"
+}

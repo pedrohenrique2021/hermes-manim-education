@@ -6,7 +6,7 @@ Transformar o enunciado original em uma representação explícita do que a ques
 
 ## Saída esperada
 
-A saída deve seguir `schemas/question-analysis.schema.json`.
+A saída deve seguir `src/hermes_education/data/schemas/question-analysis.schema.json`.
 
 Campos essenciais:
 - `question_id`: identificador estável da questão.

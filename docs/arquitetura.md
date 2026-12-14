@@ -144,9 +144,9 @@ APPROVED VIDEO + TRACEABLE ARTIFACTS
 ## Contratos entre componentes
 
 Os componentes comunicam-se por JSON versionado. Schemas iniciais:
-- `schemas/question-analysis.schema.json`
-- `schemas/solution-plan.schema.json`
-- `schemas/animation-spec.schema.json`
+- `src/hermes_education/data/schemas/question-analysis.schema.json`
+- `src/hermes_education/data/schemas/solution-plan.schema.json`
+- `src/hermes_education/data/schemas/animation-spec.schema.json`
 
 Cada artefato deve incluir `schema_version`. Alterações incompatíveis exigem nova versão do schema.
 
@@ -173,6 +173,29 @@ Cada artefato deve incluir `schema_version`. Alterações incompatíveis exigem 
 - Questões com imagens ilegíveis, enunciado incompleto ou ambiguidade relevante devem ser encaminhadas para revisão.
 
 
-## Estado de implementação
+## Estado de implementação (v1.0)
 
-A etapa `Question Analyzer` foi iniciada em `src/hermes_education/question_understanding/`. No runtime escolhido, Hermes Agent fornece a inferência por meio da skill `integrations/hermes/skills/question-understanding/`; o pacote Python extrai e valida o JSON. A validação de schema não substitui revisão de conteúdo.
+Todas as etapas da v1 estão implementadas e ligadas por `hme solve`:
+
+| Componente | Módulo |
+|---|---|
+| Entrada e normalização | `intake.py` |
+| Question Analyzer (LLM + schema) | `pipeline/stages.py::analyze`, `pipeline/prompts.py` |
+| Solution Planner (LLM) | `pipeline/stages.py::solve` |
+| Verificação independente | `pipeline/verify.py`, `safe_math.py` (SymPy, sem `eval`) |
+| Pontos-chave e sugestões visuais | `solution-draft.key_points`, `pipeline/visual_hints.py` |
+| Animation Spec | `pipeline/compose.py` (determinístico) e `renderer/spec.py` (validação) |
+| Renderer Manim | `renderer/scene.py` (`SpecScene`, allowlist), `renderer/layout.py`, `renderer/theme.py` |
+| Validação técnica do vídeo | `renderer/checks.py` e `renderer/render.py` (layout, ffprobe, storyboard) |
+| Provedores de LLM | `llm/` (Ollama, OpenAI-compatível, replay) |
+
+Decisões que mudaram em relação ao desenho inicial:
+
+- **O modelo não escreve a coreografia.** Ele devolve só análise e solução (JSON); `compose.py` decide a sequência de animação.
+  Isso torna o vídeo determinístico e elimina erros de Manim gerados por LLM.
+- **Verificação obrigatória.** Sem `verified`/`consistent` o pipeline bloqueia (`--allow-unverified` é a exceção explícita).
+- **O gabarito oficial nunca é enviado ao modelo**; só serve para conferir o resultado.
+- **Laço gerar → validar → corrigir** em toda etapa com LLM, com transcrição completa em `llm-transcript.jsonl`.
+- Os schemas passaram a ser empacotados em `src/hermes_education/data/schemas/` (versão 1.1 dos contratos).
+
+A validação de schema e a verificação por SymPy não substituem a revisão pedagógica de um humano.

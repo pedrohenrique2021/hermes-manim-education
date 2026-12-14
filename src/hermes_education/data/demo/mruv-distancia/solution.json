@@ -1,0 +1,116 @@
+{
+  "method": "Função horária do MRUV: s = v₀·t + a·t²/2",
+  "key_points": [
+    {
+      "id": "K1",
+      "idea": "Aceleração constante: vale a função horária do MRUV",
+      "importance": "Escolhe o modelo físico correto",
+      "visual_representation": "Fórmula em destaque",
+      "common_misconception": null,
+      "priority": "essential"
+    },
+    {
+      "id": "K2",
+      "idea": "Partir do repouso significa v₀ = 0",
+      "importance": "Elimina o primeiro termo da fórmula",
+      "visual_representation": null,
+      "common_misconception": null,
+      "priority": "essential"
+    },
+    {
+      "id": "K3",
+      "idea": "A distância cresce com o quadrado do tempo",
+      "importance": "Explica por que o tempo entra elevado ao quadrado",
+      "visual_representation": "Gráfico s × t (parábola)",
+      "common_misconception": "Esquecer o expoente do tempo",
+      "priority": "essential"
+    }
+  ],
+  "steps": [
+    {
+      "step_id": "S1",
+      "order": 1,
+      "goal": "Escolher a função horária",
+      "reasoning": "Com aceleração constante, a posição segue s = v₀·t + a·t²/2.",
+      "expression_before": null,
+      "expression_after": null,
+      "formula_or_law": "s = v₀·t + a·t²/2",
+      "substitution": null,
+      "units": [],
+      "result": null,
+      "visual_value": "helpful",
+      "key_point_ids": [
+        "K1"
+      ]
+    },
+    {
+      "step_id": "S2",
+      "order": 2,
+      "goal": "Substituir os valores",
+      "reasoning": "Partindo do repouso, v₀ = 0; a = 3 m/s² e t = 4 s.",
+      "expression_before": "0*4+3*4**2/2",
+      "expression_after": "3*4**2/2",
+      "formula_or_law": null,
+      "substitution": null,
+      "units": [
+        "m"
+      ],
+      "result": null,
+      "visual_value": "helpful",
+      "key_point_ids": [
+        "K2"
+      ]
+    },
+    {
+      "step_id": "S3",
+      "order": 3,
+      "goal": "Calcular a distância",
+      "reasoning": "4² = 16 e 3 × 16 / 2 = 24.",
+      "expression_before": "3*4**2/2",
+      "expression_after": "24",
+      "formula_or_law": null,
+      "substitution": null,
+      "units": [
+        "m"
+      ],
+      "result": null,
+      "visual_value": "essential",
+      "key_point_ids": [
+        "K3"
+      ],
+      "visual": {
+        "kind": "function_graph",
+        "params": {
+          "expression": "3*x**2/2",
+          "x_range": [
+            0,
+            5
+          ],
+          "y_range": [
+            0,
+            40
+          ],
+          "x_label": "t (s)",
+          "y_label": "s (m)",
+          "points": [
+            {
+              "x": 4,
+              "y": 24,
+              "label": "t = 4 s → s = 24 m"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "computed_answer": {
+    "value": "24",
+    "choice": "D",
+    "unit": "m"
+  },
+  "check_expression": "3*4**2/2",
+  "common_error": {
+    "description": "Esquecer de elevar o tempo ao quadrado dá 3 × 4 / 2 = 6 m.",
+    "wrong_choice": "A"
+  }
+}

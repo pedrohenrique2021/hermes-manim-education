@@ -1,9 +1,11 @@
 # Implementação — Question Understanding (v0.1.0)
 
+> Nota: este módulo continua disponível, mas o fluxo completo (análise → solução → verificação → vídeo) agora é o comando `hme solve`; veja o `README.md`.
+
 ## O que está implementado
 
 - Skill `question-understanding` para Hermes Agent; a inferência é feita pelo modelo ativo da sessão (configurado como Hermes 3 pelo usuário).
-- Contrato de saída igual a `schemas/question-analysis.schema.json` (Draft 2020-12).
+- Contrato de saída igual a `src/hermes_education/data/schemas/question-analysis.schema.json` (Draft 2020-12).
 - Biblioteca Python para extrair um único objeto JSON, carregar o schema e validar a análise.
 - CLI de validação e testes unitários.
 

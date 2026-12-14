@@ -1,0 +1,43 @@
+{
+  "video": "demo-funcao-minimo.mp4",
+  "ok": true,
+  "math_mode": "latex",
+  "probe": {
+    "duration": 54.4,
+    "width": 854,
+    "height": 480,
+    "fps": 15.0,
+    "codec": "h264"
+  },
+  "layout_issues": [],
+  "warnings": [],
+  "step_marks": [
+    {
+      "step": "A0",
+      "t": 7.8
+    },
+    {
+      "step": "A1",
+      "t": 17.2
+    },
+    {
+      "step": "A2",
+      "t": 27.73
+    },
+    {
+      "step": "A3",
+      "t": 39.27
+    },
+    {
+      "step": "A4",
+      "t": 46.4
+    },
+    {
+      "step": "A5",
+      "t": 52.93
+    }
+  ],
+  "thumbnail": "demo-funcao-minimo.png",
+  "gif": null,
+  "storyboard": null
+}

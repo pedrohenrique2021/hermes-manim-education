@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.1",
+  "question_id": "demo-funcao-minimo",
+  "source": {
+    "institution": null,
+    "exam": "Questão original (demonstração)",
+    "year": null,
+    "phase": null,
+    "question_number": null,
+    "url": null,
+    "license": "MIT (conteúdo original deste projeto)"
+  },
+  "statement": "Qual é o valor mínimo da função f(x) = x² − 6x + 8?",
+  "choices": [
+    {
+      "label": "A",
+      "text": "−1"
+    },
+    {
+      "label": "B",
+      "text": "0"
+    },
+    {
+      "label": "C",
+      "text": "1"
+    },
+    {
+      "label": "D",
+      "text": "2"
+    },
+    {
+      "label": "E",
+      "text": "8"
+    }
+  ],
+  "official_answer": "A",
+  "subject": "mathematics",
+  "topic": "Funções",
+  "subtopic": "Função quadrática: valor mínimo",
+  "question_type": "multiple_choice",
+  "objective": "Determinar o menor valor assumido por f(x) = x² − 6x + 8.",
+  "given_data": [
+    {
+      "name": "função",
+      "value": "f(x) = x² − 6x + 8",
+      "unit": null,
+      "source_evidence": "f(x) = x² − 6x + 8"
+    }
+  ],
+  "unknowns": [
+    {
+      "name": "valor mínimo de f",
+      "description": "Menor valor da função",
+      "unit": null
+    }
+  ],
+  "constraints_and_assumptions": [
+    "A função está definida para todo x real."
+  ],
+  "visual_inputs": [],
+  "key_concepts": [
+    "parábola",
+    "vértice",
+    "coeficiente a positivo"
+  ],
+  "irrelevant_or_contextual_information": [],
+  "ambiguities": [],
+  "confidence": 0.97,
+  "status": "ready_for_solution"
+}

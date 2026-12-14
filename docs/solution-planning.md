@@ -6,7 +6,7 @@ Produzir uma solução correta, explicável e dividida em passos que possam ser 
 
 ## Saída esperada
 
-A saída deve seguir `schemas/solution-plan.schema.json`.
+A saída deve seguir `src/hermes_education/data/schemas/solution-plan.schema.json`.
 
 Cada etapa deve registrar:
 - `step_id` e `order`;

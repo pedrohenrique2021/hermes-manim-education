@@ -1,0 +1,128 @@
+{
+  "method": "Decompor o peso e aplicar a 2ª lei de Newton ao longo do plano",
+  "key_points": [
+    {
+      "id": "K1",
+      "idea": "Sem atrito, só o peso e a normal atuam no bloco",
+      "importance": "Define o diagrama de forças",
+      "visual_representation": "Diagrama com P e N",
+      "common_misconception": null,
+      "priority": "essential"
+    },
+    {
+      "id": "K2",
+      "idea": "Só a componente do peso ao longo do plano, P·sen θ, acelera o bloco",
+      "importance": "Isola a força resultante",
+      "visual_representation": "Componentes do peso",
+      "common_misconception": "Usar cos θ no lugar de sen θ",
+      "priority": "essential"
+    },
+    {
+      "id": "K3",
+      "idea": "A massa se cancela: a = g·sen θ",
+      "importance": "Mostra que a aceleração não depende da massa",
+      "visual_representation": null,
+      "common_misconception": null,
+      "priority": "helpful"
+    }
+  ],
+  "steps": [
+    {
+      "step_id": "S1",
+      "order": 1,
+      "goal": "Desenhar as forças",
+      "reasoning": "Sem atrito, atuam apenas o peso P (vertical) e a normal N (perpendicular ao plano).",
+      "expression_before": null,
+      "expression_after": null,
+      "formula_or_law": null,
+      "substitution": null,
+      "units": [],
+      "result": null,
+      "visual_value": "essential",
+      "key_point_ids": [
+        "K1"
+      ],
+      "visual": {
+        "kind": "inclined_plane",
+        "params": {
+          "angle_deg": 30,
+          "forces": [
+            "peso",
+            "normal"
+          ]
+        }
+      }
+    },
+    {
+      "step_id": "S2",
+      "order": 2,
+      "goal": "Decompor o peso",
+      "reasoning": "A componente P·sen 30° é paralela ao plano e acelera o bloco; P·cos 30° é equilibrada pela normal.",
+      "expression_before": null,
+      "expression_after": null,
+      "formula_or_law": "Pₓ = m·g·sen θ",
+      "substitution": null,
+      "units": [],
+      "result": null,
+      "visual_value": "essential",
+      "key_point_ids": [
+        "K2"
+      ],
+      "visual": {
+        "kind": "inclined_plane",
+        "params": {
+          "angle_deg": 30,
+          "forces": [
+            "peso",
+            "normal",
+            "componentes"
+          ]
+        }
+      }
+    },
+    {
+      "step_id": "S3",
+      "order": 3,
+      "goal": "Aplicar F = m·a",
+      "reasoning": "Ao longo do plano, m·a = m·g·sen 30°, e a massa m se cancela.",
+      "expression_before": "m*g*sin(30°)/m",
+      "expression_after": "g*sin(30°)",
+      "formula_or_law": "F = m·a",
+      "substitution": null,
+      "units": [],
+      "result": null,
+      "visual_value": "helpful",
+      "key_point_ids": [
+        "K3"
+      ]
+    },
+    {
+      "step_id": "S4",
+      "order": 4,
+      "goal": "Substituir os valores",
+      "reasoning": "Com g = 10 m/s² e sen 30° = 1/2, a aceleração vale 5 m/s².",
+      "expression_before": "10*sin(30°)",
+      "expression_after": "5",
+      "formula_or_law": null,
+      "substitution": null,
+      "units": [
+        "m/s²"
+      ],
+      "result": null,
+      "visual_value": "essential",
+      "key_point_ids": [
+        "K3"
+      ]
+    }
+  ],
+  "computed_answer": {
+    "value": "5",
+    "choice": "B",
+    "unit": "m/s²"
+  },
+  "check_expression": "10*sin(30°)",
+  "common_error": {
+    "description": "Usar cosseno no lugar de seno dá cerca de 8,7 m/s².",
+    "wrong_choice": "C"
+  }
+}

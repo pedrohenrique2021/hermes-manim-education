@@ -15,7 +15,7 @@ Use esta skill quando o usuário fornecer uma questão de vestibular e pedir sua
 - Vestibulares: qualquer banca; não presuma uma instituição ou ano.
 - Esta etapa **não resolve** a questão e **não cria** plano de solução ou código Manim.
 - Preserve o enunciado original. Não invente dados, unidades, alternativas, detalhes de imagens ou metadados.
-- A saída deve obedecer estritamente a `schemas/question-analysis.schema.json`.
+- A saída deve obedecer estritamente a `src/hermes_education/data/schemas/question-analysis.schema.json`.
 
 ## Procedimento
 

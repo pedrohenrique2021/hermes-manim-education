@@ -1,0 +1,46 @@
+{
+  "subject": "physics",
+  "topic": "Dinâmica",
+  "subtopic": "Plano inclinado sem atrito",
+  "question_type": "multiple_choice",
+  "objective": "Determinar a aceleração de um bloco que desce um plano inclinado sem atrito.",
+  "given_data": [
+    {
+      "name": "massa",
+      "value": 10,
+      "unit": "kg",
+      "source_evidence": "bloco de 10 kg"
+    },
+    {
+      "name": "ângulo do plano",
+      "value": 30,
+      "unit": "°",
+      "source_evidence": "inclinado de 30°"
+    },
+    {
+      "name": "gravidade",
+      "value": 10,
+      "unit": "m/s²",
+      "source_evidence": "g = 10 m/s²"
+    }
+  ],
+  "unknowns": [
+    {
+      "name": "aceleração",
+      "description": "Aceleração do bloco ao longo do plano",
+      "unit": "m/s²"
+    }
+  ],
+  "constraints_and_assumptions": [
+    "Sem atrito: só atuam o peso e a normal."
+  ],
+  "visual_inputs": [],
+  "key_concepts": [
+    "decomposição de forças",
+    "segunda lei de Newton"
+  ],
+  "irrelevant_or_contextual_information": [],
+  "ambiguities": [],
+  "confidence": 0.94,
+  "status": "ready_for_solution"
+}
